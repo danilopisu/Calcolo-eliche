@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Calcolo Eliche</title>
+<style>
+    body {
+        font-family: Arial;
+        background: #111;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #00ffcc;
+    }
+
+    input {
+        width: 80%;
+        padding: 15px;
+        margin: 10px;
+        font-size: 20px;
+        border-radius: 10px;
+        border: none;
+    }
+
+    button {
+        width: 85%;
+        padding: 15px;
+        margin: 10px;
+        font-size: 20px;
+        border-radius: 10px;
+        border: none;
+        background: #00cc99;
+        color: white;
+    }
+
+    button:hover {
+        background: #00ffaa;
+    }
+
+    .risultato {
+        font-size: 22px;
+        margin: 15px;
+    }
+</style>
+</head>
+<body>
+
+<h1>CALCOLO PASSO ELICHE</h1>
+
+<input id="diametro" type="number" placeholder="Diametro X">
+
+<button onclick="calcolaDestra()">Elica Destra</button>
+<button onclick="calcolaSinistra()">Elica Sinistra</button>
+
+<div id="risultatoEliche" class="risultato"></div>
+
+<h1>CALCOLO ANGOLO</h1>
+
+<input id="xAngolo" type="number" placeholder="Distanza X">
+<input id="yAngolo" type="number" placeholder="Passo Y">
+
+<button onclick="calcolaAngolo()">Calcola Angolo</button>
+
+<div id="risultatoAngolo" class="risultato"></div>
+
+<script>
+function calcolaDestra() {
+    let X = parseFloat(document.getElementById("diametro").value);
+
+    if (isNaN(X)) {
+        document.getElementById("risultatoEliche").innerHTML = "Inserisci un numero valido!";
+        return;
+    }
+
+    let passo = (X * Math.PI) / Math.sin(10 * Math.PI / 180);
+
+    document.getElementById("risultatoEliche").innerHTML = "Elica Destra: " + passo.toFixed(4);
+    document.getElementById("yAngolo").value = passo.toFixed(4);
+}
+
+function calcolaSinistra() {
+    let X = parseFloat(document.getElementById("diametro").value);
+
+    if (isNaN(X)) {
+        document.getElementById("risultatoEliche").innerHTML = "Inserisci un numero valido!";
+        return;
+    }
+
+    let passo = (X * Math.PI) / Math.sin(20 * Math.PI / 180);
+
+    document.getElementById("risultatoEliche").innerHTML = "Elica Sinistra: " + passo.toFixed(4);
+    document.getElementById("yAngolo").value = passo.toFixed(4);
+}
+
+function calcolaAngolo() {
+    let X = parseFloat(document.getElementById("xAngolo").value);
+    let Y = parseFloat(document.getElementById("yAngolo").value);
+
+    if (isNaN(X) || isNaN(Y)) {
+        document.getElementById("risultatoAngolo").innerHTML = "Inserisci valori validi!";
+        return;
+    }
+
+    if (Y === 0) {
+        document.getElementById("risultatoAngolo").innerHTML = "Errore: Y non può essere 0";
+        return;
+    }
+
+    let angolo = (360 * X) / Y;
+
+    document.getElementById("risultatoAngolo").innerHTML = "Angolo: " + angolo.toFixed(4) + "°";
+}
+</script>
+
+</body>
+</html>
